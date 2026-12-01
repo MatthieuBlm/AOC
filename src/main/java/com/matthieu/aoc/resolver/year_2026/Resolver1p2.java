@@ -1,11 +1,7 @@
 package com.matthieu.aoc.resolver.year_2026;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import com.matthieu.aoc.exception.PrepareDataException;
-import com.matthieu.aoc.resolver.Resolver;
 
 public class Resolver1p2 extends Resolver1p1 {
 
