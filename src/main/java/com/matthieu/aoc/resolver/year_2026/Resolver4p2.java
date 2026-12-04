@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import com.matthieu.aoc.exception.PrepareDataException;
-import com.matthieu.aoc.model.CustomBaseNumber;
 
 public class Resolver4p2 extends Resolver4p1 {
 
@@ -17,41 +16,33 @@ public class Resolver4p2 extends Resolver4p1 {
 
     @Override
     public boolean solve() throws Exception {
-        // rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r
-        // rrovbrgogryybvro
+        // For each sequence length from 2
+        mainLoop:
+        for (int i = 2; i < barcode.length(); i++) {
 
-        int i = 1;
+            String sequence = barcode.substring(0, i);
 
-        while(!testEverySequence(i)) {
-            i++;
+            // For each seqence position from 0
+            positionLoop:
+            for (int k = 0; k < barcode.length(); k += i) {
+
+                // For each char in sequence
+                for (int c = 0; c < sequence.length(); c++) {
+
+                    if (!(barcode.charAt(k + c) == sequence.charAt(c) || barcode.charAt(k + c) == '?' || sequence.charAt(c) == '?')) {
+                        // Impossible match
+                        break positionLoop;
+
+                    } else if (k + c == barcode.length() - 1) {
+                        // Reached last char, every other match
+                        shortestSequenceLength = sequence.length();
+                        break mainLoop;
+                    }
+                }
+            }
         }
 
         return true;
     }
 
-    public boolean testEverySequence(int sequenceLength) {
-        String sequenceWithUnknownNumber = this.barcode.substring(0, sequenceLength); // rro???g?g
-        int unknownCount = (int) barcode.chars().filter(c -> c == '?').count(); // 4
-        CustomBaseNumber unknownNumber = new CustomBaseNumber(unknownCount, new char[]{'r', 'o', 'y', 'g', 'b', 'v'});
-
-        while(!unknownNumber.isMaxValue()) {
-            if(matchEntireBarcode(barcode, buildBarcode(sequenceWithUnknownNumber, unknownNumber))) {
-                return true;
-            }
-            
-            unknownNumber.increment();
-        }
-
-        return false;
-    }
-
-    private boolean matchEntireBarcode(String b, String sequence) {
-        String barcodeCopy = b;
-
-        while(barcodeCopy.startsWith(sequence)) {
-            barcodeCopy = barcodeCopy.substring(sequence.length());
-        }
-
-        return barcodeCopy.length() == 0 || sequence.startsWith(barcodeCopy);
-    }
 }
