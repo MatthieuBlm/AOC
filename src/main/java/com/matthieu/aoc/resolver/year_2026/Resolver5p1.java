@@ -4,31 +4,43 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.function.Function;
-import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import com.matthieu.aoc.exception.PrepareDataException;
 import com.matthieu.aoc.model.CustomBaseNumber;
-import com.matthieu.aoc.model.tuple.Duo;
 import com.matthieu.aoc.resolver.Resolver;
 
 public class Resolver5p1 implements Resolver {
 
-    protected long screen;
+    @FunctionalInterface 
+    private interface ButtonFunction {
+        int apply(int screen, int value);
+    }
+
+    @FunctionalInterface 
+    private interface ButtonTriFunction {
+        int apply(int screen, int valueA, int valueB);
+    }
+
+    @FunctionalInterface 
+    private interface ButtonSupplier {
+        int apply(int screen);
+    }
+
+    protected int screen;
     protected CustomBaseNumber buttonCombination;
     protected List<String> buttons;
     protected int buttonSequenceSize;
-    protected Set<Long> calculatedNumbers;
+    protected Set<Integer> calculatedNumbers;
 
     // Button logic
-    protected Function<Long, Long> put = v -> screen != 0 ? Long.valueOf(screen + "" + v) : v;
-    protected Function<Long, Long> mult = v -> screen * v;
-    protected Function<Long, Long> div = v -> screen / v;
-    protected Function<Duo<Long, Long>, Long> swap = v -> Long.valueOf(String.valueOf(screen).chars().mapToObj(c -> Character.getNumericValue(c) == v.a() ? v.b().toString() : Character.getNumericValue(c) + "").collect(Collectors.joining()));
-    protected Supplier<Long> oct = () -> Long.valueOf(Long.toString(screen, 8));
-    protected Supplier<Long> bksp = () -> screen <= 9 ? 0 : Long.valueOf(String.valueOf(screen).substring(0, String.valueOf(screen).length() - 1));
+    protected ButtonFunction put = (s, v) -> s != 0 ? Integer.valueOf(s + "" + v) : v;
+    protected ButtonFunction mult = (s, v) -> s * v;
+    protected ButtonFunction div = (s, v) -> s / v;
+    protected ButtonTriFunction swap = (s, va, vb) -> Integer.valueOf(String.valueOf(s).chars().mapToObj(c -> Character.getNumericValue(c) == va ? String.valueOf(vb) : Character.getNumericValue(c) + "").collect(Collectors.joining()));
+    protected ButtonSupplier oct = s -> Integer.valueOf(Integer.toString(s, 8));
+    protected ButtonSupplier bksp = s -> s <= 9 ? 0 : Integer.valueOf(String.valueOf(s).substring(0, String.valueOf(s).length() - 1));
     // ---
 
     // input [oct] [0->7] [1->9] [bksp] [*9] [/2] [4] [9] [*8]
@@ -74,41 +86,29 @@ public class Resolver5p1 implements Resolver {
             int buttonIndex = Integer.valueOf(buttonCombination.get(i) + "");
 
             if(buttonIndex < buttons.size()) {
-                applyButton(buttons.get(buttonIndex));
+                screen = applyButton(screen, buttons.get(buttonIndex));
             }
         }
     }
 
-    protected void applyButton(String button) {
+    protected int applyButton(int value, String button) {
         if(button.contains("*")) {
-            screen = mult.apply(pickLong(button, 2));
+            return mult.apply(value, pickInt(button, 2));
         } else if(button.contains("/")) {
-            screen = div.apply(pickLong(button, 2));
+            return div.apply(value, pickInt(button, 2));
         } else if(button.contains("->")) {
-            screen = swap.apply(new Duo<>(pickLong(button, 1), pickLong(button, 4)));
+            return swap.apply(value, pickInt(button, 1), pickInt(button, 4));
         } else if(button.contains("oct")) {
-            screen = oct.get();
+            return oct.apply(value);
         } else if(button.contains("bksp")) {
-            screen = bksp.get();
+            return bksp.apply(value);
         } else {
-            screen = put.apply(pickLong(button, 1));
+            return put.apply(value, pickInt(button, 1));
         }
     }
 
-    protected static long pickLong(String value, int index) {
-        return Long.valueOf("" + value.charAt(index));
-    }
-
-    public static void main(String[] args) {
-        Resolver5p1 r = new Resolver5p1();
-
-        r.screen = 99;
-        r.applyButton("[1->9]");
-
-        System.out.println(r.screen);
-
-        char c = '1';
-        System.out.println(String.valueOf(c));
+    protected static int pickInt(String value, int index) {
+        return Integer.valueOf("" + value.charAt(index));
     }
 
 }
