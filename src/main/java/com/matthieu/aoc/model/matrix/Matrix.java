@@ -311,6 +311,10 @@ public class Matrix<T> {
         return x < 0 || y < 0 || x > this.getMaxX() || y > this.getMaxY();
     }
 
+	public boolean isOut(Point p) {
+		return this.isOut(p.x(), p.y());
+	}
+
 	public static List<Duo<Integer, Integer>> getNeigthboursCoords(int x, int y) {
 		return Arrays.asList(new Duo<>(x-1, y-1), 
 							new Duo<>(x, y-1), 
