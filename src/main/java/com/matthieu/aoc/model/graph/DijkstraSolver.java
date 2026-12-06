@@ -1,8 +1,8 @@
 package com.matthieu.aoc.model.graph;
 
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.LinkedList;
-import java.util.List;
 import java.util.Map.Entry;
 import java.util.Set;
 
@@ -40,7 +40,7 @@ public class DijkstraSolver {
 	    }
 	}
 	
-    public static void resetDistances(List<Node> nodes) {
+    public static void resetDistances(Collection<Node> nodes) {
         nodes.forEach(node -> node.setDistance(Integer.MAX_VALUE));
     }
     

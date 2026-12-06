@@ -44,6 +44,9 @@ public class Point {
 		this.y = y;
 	}
 
+	public Point add(Point p) {
+		return new Point(x + p.x(), y + p.y());
+	}
 
 	@Override
     public int hashCode() {
