@@ -1,7 +1,5 @@
 package com.matthieu.aoc.resolver.year_2026;
 
-import static org.mockito.Answers.values;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
