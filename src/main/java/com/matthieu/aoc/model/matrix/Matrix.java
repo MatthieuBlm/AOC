@@ -176,6 +176,10 @@ public class Matrix<T> {
 	public List<T> getRegion(int x, int y) {
 		return this.getValues(getRegionCoords(x, y));
 	}
+
+	public List<T> getNeightboursCross(Point p) {
+		return this.getNeightboursCross(p.x(), p.y());
+	}
 	
 	public List<T> getNeightboursCross(int x, int y) {
 		return this.getValues(getNeigthboursCrossCoords(x, y));
@@ -315,6 +319,14 @@ public class Matrix<T> {
 		return this.isOut(p.x(), p.y());
 	}
 
+	public boolean isIn(int x, int y) {
+		return !this.isOut(x, y);
+	}
+
+	public boolean isIn(Point p) {
+		return !this.isOut(p);
+	}
+
 	public static List<Duo<Integer, Integer>> getNeigthboursCoords(int x, int y) {
 		return Arrays.asList(new Duo<>(x-1, y-1), 
 							new Duo<>(x, y-1), 
@@ -344,7 +356,7 @@ public class Matrix<T> {
 							new Duo<>(x, y-1), 
 							new Duo<>(x, y+1));
 	}
-	
+
 	@Override
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
