@@ -1,15 +1,18 @@
 package com.matthieu.aoc.resolver.year_2026;
 
+import static com.matthieu.aoc.model.Direction.EAST;
+import static com.matthieu.aoc.model.Direction.NORTH;
+import static com.matthieu.aoc.model.Direction.SOUTH;
+import static com.matthieu.aoc.model.Direction.WEST;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.stream.Stream;
 
 import com.matthieu.aoc.exception.PrepareDataException;
 import com.matthieu.aoc.model.Direction;
-import static com.matthieu.aoc.model.Direction.*;
 import com.matthieu.aoc.model.Point;
 import com.matthieu.aoc.model.matrix.CharMatrix;
 import com.matthieu.aoc.model.tuple.Duo;
@@ -51,7 +54,6 @@ public class Resolver9p1 implements Resolver {
             this.board = newBoard;
 
         } while(hasNewWire.get());
-        
     
         return true;
     }
